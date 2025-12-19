@@ -28,7 +28,7 @@ public class SecurityConfig {
                         .requestMatchers("/api/user/getToken").authenticated()
                         .requestMatchers("/api/user/getLoggedInUserDetails").authenticated()
                         .requestMatchers("/api/financer/add").permitAll()
-                       
+
                         .anyRequest().authenticated()
                 )
                 .addFilterBefore(jwtFilter, UsernamePasswordAuthenticationFilter.class)
