@@ -3,6 +3,8 @@ package com.app.pft.entity;
 import jakarta.persistence.*;
 
 import java.math.BigDecimal;
+import java.time.Instant;
+import java.time.LocalDate;
 import java.time.LocalDateTime;
 
 @Entity
@@ -17,7 +19,9 @@ public class Transaction {
     @ManyToOne
     private Account account;
     private BigDecimal amount;
-    private LocalDateTime timeStamp;
+    private Instant timeStamp;
+
+    private LocalDate transactionDate;
     private String description;
     private boolean isLoan;
 
@@ -53,12 +57,20 @@ public class Transaction {
         this.amount = amount;
     }
 
-    public LocalDateTime getTimeStamp() {
+    public Instant getTimeStamp() {
         return timeStamp;
     }
 
-    public void setTimeStamp(LocalDateTime timeStamp) {
+    public void setTimeStamp(Instant timeStamp) {
         this.timeStamp = timeStamp;
+    }
+
+    public LocalDate getTransactionDate() {
+        return transactionDate;
+    }
+
+    public void setTransactionDate(LocalDate transactionDate) {
+        this.transactionDate = transactionDate;
     }
 
     public String getDescription() {
